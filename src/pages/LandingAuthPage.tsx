@@ -147,7 +147,6 @@ export function LandingAuthPage() {
         Skip to sign in form
       </a>
 
-      {/* Clean 3-Zone Top Bar Contract */}
       <header className="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-8">
           <a
@@ -198,10 +197,8 @@ export function LandingAuthPage() {
         </div>
       </header>
 
-      {/* Main Hero + Authentication Split */}
       <main id="top" className="flex-1 max-w-7xl w-full mx-auto px-6 py-10 lg:py-14 space-y-14">
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left Editorial Visual & Mission */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <p className="text-xs font-medium text-indigo-700 dark:text-indigo-400">
@@ -225,3 +222,4 @@ export function LandingAuthPage() {
                   className="w-full h-full object-cover min-h-[280px] max-h-[380px]"
                 />
               ) : (
+                <div className="w-full h-full min-h-[280px] flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-slate-800 to-indigo-950 text-white">
