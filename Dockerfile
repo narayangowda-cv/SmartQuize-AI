@@ -7,7 +7,7 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y python3 make g++ && rm -rf /var/lib/apt/lists/*
 
 COPY package.json package-lock.json* ./
-RUN npm install --legacy-peer-deps 
+RUN npm install --legacy-peer-deps && npm install react-is --legacy-peer-deps
 
 COPY . .
 RUN npm run build
@@ -21,6 +21,7 @@ ENV PORT=3000
 COPY --from=builder /app/package.json ./
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/dist ./dist
+COPY --from=builder /app/public ./public
 COPY --from=builder /app/server ./server
 COPY --from=builder /app/server.ts ./server.ts
 
