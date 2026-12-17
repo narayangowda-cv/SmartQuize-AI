@@ -1,0 +1,6 @@
+{
+  "name": "AccessiQuiz AI",
+  "description": "AI-powered inclusive digital examination, learning analytics, and privacy-conscious intelligent proctoring platform for students, educators, and institutions.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

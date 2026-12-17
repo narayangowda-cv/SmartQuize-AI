@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: accessiquiz-ai
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: JWT_SECRET
+        generateValue: true
+      - key: SEED_DEMO_DATA
+        value: "false"
+      - key: SQLITE_DB_PATH
+        value: /app/data/accessiquiz.db
+    disk:
+      name: accessiquiz-sqlite-disk
+      mountPath: /app/data
+      sizeGB: 5

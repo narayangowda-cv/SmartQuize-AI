@@ -1,0 +1,117 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-dyslexia: "Lexend", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    font-size: 16px;
+  }
+
+  html[data-font-size="sm"] {
+    font-size: 14.5px;
+  }
+  html[data-font-size="md"] {
+    font-size: 16px;
+  }
+  html[data-font-size="lg"] {
+    font-size: 18px;
+  }
+  html[data-font-size="xl"] {
+    font-size: 20px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  /* Dyslexia-friendly reading mode */
+  html.dyslexia-mode,
+  html.dyslexia-mode body,
+  html.dyslexia-mode h1,
+  html.dyslexia-mode h2,
+  html.dyslexia-mode h3,
+  html.dyslexia-mode p,
+  html.dyslexia-mode button,
+  html.dyslexia-mode input,
+  html.dyslexia-mode textarea {
+    font-family: var(--font-dyslexia);
+    letter-spacing: 0.035em;
+    word-spacing: 0.08em;
+    line-height: 1.75;
+  }
+
+  /* High-contrast accessible enhancement mode (preserves button contrast cleanly) */
+  html.high-contrast {
+    --hc-border: #0f172a;
+  }
+  html.high-contrast.dark {
+    --hc-border: #f8fafc;
+  }
+  html.high-contrast .hc-surface {
+    border-color: var(--hc-border);
+    border-width: 2px;
+  }
+  html.high-contrast .hc-muted {
+    color: #1e293b;
+  }
+  html.high-contrast.dark .hc-muted {
+    color: #e2e8f0;
+  }
+
+  /* Reduced motion support */
+  html.reduced-motion *,
+  html.reduced-motion *::before,
+  html.reduced-motion *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Accessible visible keyboard focus indicator */
+  :focus-visible {
+    outline: 2px solid #4338ca;
+    outline-offset: 2px;
+  }
+  .dark :focus-visible {
+    outline-color: #818cf8;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background: #3730a3;
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: top 120ms ease;
+}
+.skip-link:focus {
+  top: 1rem;
+}
